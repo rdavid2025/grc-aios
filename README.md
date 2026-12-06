@@ -1,8 +1,57 @@
+<p align="center">
+  <a href="#30-second-setup">
+    <img alt="Cloud360 GRC AI OS: govern AI-driven delivery before risk becomes code"
+         src="docs/assets/cloud360-grc-aios-hero.png" width="1280">
+  </a>
+</p>
+
 # Cloud360 GRC AI OS
 
-## Govern AI-driven delivery before risk becomes code
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F5E57)](LICENSE)
+[![Built for Claude Code](https://img.shields.io/badge/built%20for-Claude%20Code-0F5E57)](https://claude.ai/code)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-404040)](https://www.python.org/downloads/)
 
-**Build a custom GRC AI Operating System with Claude Code, starting with your organization's context and one real development project.**
+**Govern AI-driven delivery before risk becomes code.** A free, MIT-licensed template from Cloud360 Technologies for building your organization's own GRC workspace with Claude Code, then reviewing AI-DLC plans before construction.
+
+Built for GRC leads, security and compliance managers, vCISOs, consultants, and internal auditors. A new program can begin with an interview; an established program can bring approved existing documents. Consultants should maintain a separate workspace for each client.
+
+> [!NOTE]
+> These are proposed uses of the template. They depend on accurate context, accessible evidence, and human review. An AI-generated plan documents intent; control implementation and effectiveness need separate evidence.
+
+## 30-second setup
+
+1. `git clone https://github.com/rdavid2025/grc-aios.git my-grc-os && cd my-grc-os`
+2. `python3 -m unittest discover -s tests`
+3. `claude`, then `/start`
+
+> [!TIP]
+> Before you add real program data, run `git remote remove origin` so your copy has no public push destination. [Step 2 of the full build guide](#2-make-a-local-working-copy) explains why and how to back up to a private repository instead.
+
+<details>
+<summary><strong>Prerequisites</strong></summary>
+
+You need [Git](https://git-scm.com/downloads), Python 3.9+, and Claude Code. The template's license is free; model usage and connected services may have costs. Full install commands are in [Step 1 of the full build guide](#1-install-the-prerequisites).
+
+</details>
+
+<details>
+<summary><strong>Windows PowerShell</strong></summary>
+
+```powershell
+git clone https://github.com/rdavid2025/grc-aios.git my-grc-os; cd my-grc-os
+py -3 -m unittest discover -s tests
+claude
+```
+
+Then enter `/start` inside Claude Code.
+
+</details>
+
+Commands beginning with `/` are entered **inside Claude Code**, rather than in your terminal. New to the template? Follow the [full build guide](#build-your-grc-ai-os-from-the-beginning).
+
+---
+
+## How it works
 
 AI-driven development lifecycle frameworks such as AWS AI-DLC bring AI into requirements, design, implementation, and operations. As delivery accelerates, GRC needs a repeatable way to understand what is changing, identify material risks, and give engineering clear requirements while decisions are still easy to change. AWS's method puts human judgment and validation throughout that lifecycle. [Read the method definition.][aws-method]
 
@@ -10,13 +59,10 @@ AI-driven development lifecycle frameworks such as AWS AI-DLC bring AI into requ
 
 Start with a review before construction. Reuse the context across projects, reassess material changes, and connect implemented controls back to the requirements that justified them. The intended benefit is earlier risk discovery, less repeated context gathering, and more consistent evidence. Measure those benefits in your own pilot.
 
-Built for GRC leads, security and compliance managers, vCISOs, consultants, and internal auditors. A new program can begin with an interview; an established program can bring approved existing documents. Consultants should maintain a separate workspace for each client.
-
-**Start here:** [Build your GRC AI OS from the beginning](#build-your-grc-ai-os-from-the-beginning). Then [add an AI-DLC review workflow](#add-an-ai-dlc-review-workflow).
-
----
-
-## Why a custom GRC AI OS helps
+<p align="center">
+  <img alt="The Cloud360 GRC AI-OS framework: Discover, Context, Risk, Protect, Learn, as one loop from context to continuous assurance"
+       src="docs/assets/cloud360-grc-aios-framework.png" width="1280">
+</p>
 
 A development framework needs the organization's actual commitments and decision rules to assess business risk. Your GRC AI OS supplies that context and makes it reusable.
 
@@ -28,7 +74,43 @@ A development framework needs the organization's actual commitments and decision
 | Who can make the decision? | Decision rights, escalation thresholds, and exception rules | A decision package for the authorized reviewer |
 | What changed since the last review? | Versioned sources, prior findings, decisions, and evidence references | A focused reassessment of affected requirements and controls |
 
-These are proposed uses of the template. They depend on accurate context, accessible evidence, and human review. An AI-generated plan documents intent; control implementation and effectiveness need separate evidence.
+### What the template provides today
+
+| Component | Included behavior |
+|---|---|
+| `/start` | Onboarding interview and program discovery; builds or refreshes context, registers, and the existing `CLAUDE.md` from `grc-intake.md` |
+| `/start deep-dive change-and-ai` | Further discovery about development, change management, and AI adoption |
+| `/audit` | Evidence-based AI OS reliability assessment, evidence-integrity checks, and a program health snapshot; saves a report without repairing program records |
+| `/feedback` | Records corrections durably; with no argument, runs the weekly improvement loop to select one improvement |
+| `scripts/grc_os.py` | Deterministic `status`, `lint`, `pulse`, `accept`, and `review` utilities |
+| Markdown and Git | Editable program records, source references, review history, and recoverable changes |
+
+The AI-DLC review prompt and optional `/aidlc-review` skill below are **extensions you create in your own copy**. Live evidence connections, automatic artifact imports, background AI reviews, and enforced release gates require additional configuration or implementation.
+
+## Why a custom GRC AI OS helps
+
+The intended benefits are earlier risk discovery, less repeated context gathering, and more consistent evidence. Measure those benefits in your own pilot.
+
+#### Problem 1: every review starts by gathering context again
+
+**The fix:** run `/start` once. It interviews you and builds a versioned record of your business, obligations, risks, controls, vendors, and decisions that every later session and project reuses.
+
+#### Problem 2: risks surface after the code is written
+
+**The fix:** review the AI-DLC planning output before construction with the [AI-DLC review workflow](#add-an-ai-dlc-review-workflow), then `/aidlc-review` once you have turned it into a skill. Engineering gets requirements while decisions are still easy to change.
+
+#### Problem 3: evidence is thin or hard to trust
+
+**The fix:** `python3 scripts/grc_os.py lint` checks every quote against its source, and `/audit` scores the workspace's reliability and evidence integrity. Missing proof is reported as a gap, never as a failed control.
+
+---
+
+## Add an AI-DLC review workflow
+
+<p align="center">
+  <img alt="Where GRC plugs into AWS AI-DLC: a GRC output for each of the five phases, starting at Inception. Recommended Cloud360 review model, not an installed AWS integration."
+       src="docs/assets/cloud360-grc-aios-aidlc.png" width="1280">
+</p>
 
 ### How this complements AWS AI-DLC
 
@@ -47,195 +129,6 @@ The following is a **recommended Cloud360 review model**, rather than an install
 | Operation, when included | Review deployment evidence, monitoring, incidents, exceptions, and material changes | Updated program records and reassessment triggers |
 
 Agree on the workflow profile with engineering. AWS documents Enterprise for high-risk or audit-sensitive work; MVP omits Operation, and Express deliberately reduces decision surfaces. A smaller profile needs an explicit explanation of how the project's required governance and operational work will be covered. [Workflow profiles.][aws-profiles]
-
-## What the template provides today
-
-| Component | Included behavior |
-|---|---|
-| `/start` | Onboarding interview and program discovery; builds or refreshes context, registers, and the existing `CLAUDE.md` from `grc-intake.md` |
-| `/start deep-dive change-and-ai` | Further discovery about development, change management, and AI adoption |
-| `/audit` | Evidence-based AI OS reliability assessment, evidence-integrity checks, and a program health snapshot; saves a report without repairing program records |
-| `/feedback` | Records corrections durably; with no argument, runs the weekly improvement loop to select one improvement |
-| `scripts/grc_os.py` | Deterministic `status`, `lint`, `pulse`, `accept`, and `review` utilities |
-| Markdown and Git | Editable program records, source references, review history, and recoverable changes |
-
-The AI-DLC review prompt and optional `/aidlc-review` skill below are **extensions you create in your own copy**. Live evidence connections, automatic artifact imports, background AI reviews, and enforced release gates require additional configuration or implementation.
-
----
-
-## Build your GRC AI OS from the beginning
-
-You can start without an existing GRC program. The template supplies the structure; your answers and approved sources supply the organization's facts.
-
-### 1. Install the prerequisites
-
-You need [Git](https://git-scm.com/downloads), a supported [Python 3 release](https://www.python.org/downloads/) (the template requires 3.9+), and Claude Code with an eligible subscription, Console account, or approved supported model provider. Install Git and Python first if they are missing. The template's license is free; model usage and connected services may have costs. Obsidian is optional for browsing Markdown.
-
-Install Claude Code using your organization's approved method or the official native installer:
-
-**macOS, Linux, or WSL:**
-
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
-
-**Windows PowerShell:**
-
-```powershell
-irm https://claude.ai/install.ps1 | iex
-```
-
-Open a new terminal and check:
-
-```text
-claude --version
-git --version
-```
-
-Check Python with `python3 --version` on macOS/Linux/WSL or `py -3 --version` on Windows. Use the interpreter available in your environment consistently. WSL users should install and run the tools inside WSL. [Claude Code setup][claude-setup] · [Authentication][claude-auth]
-
-### 2. Make a local working copy
-
-Run these commands in a folder approved for internal work:
-
-```bash
-git clone https://github.com/rdavid2025/grc-aios.git my-grc-os
-cd my-grc-os
-git rev-parse HEAD
-git remote remove origin
-git remote -v
-```
-
-Record the commit printed by `git rev-parse HEAD` as your starting template version. The final command should show no remote. Removing `origin` detaches the default public push destination. Adding a remote later does not upload files; changes remain local until you explicitly push them.
-
-For hosted backup, create a **new, empty private repository** in an approved account. Verify its visibility, then connect it as described in Step 7. A public GitHub fork retains the public visibility of its network. [GitHub fork rules.][github-forks]
-
-### 3. Inspect the workspace and open Claude Code
-
-Review `README.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/skills/`, and the utility before running the template. Keep the existing `CLAUDE.md` as the operating manual; `/start` personalizes it.
-
-After reviewing the code, run the supplied checks from `my-grc-os`:
-
-**macOS/Linux/WSL:**
-
-```bash
-python3 -m unittest discover -s tests
-python3 scripts/grc_os.py lint
-```
-
-**Windows PowerShell:**
-
-```powershell
-py -3 -m unittest discover -s tests
-py -3 scripts/grc_os.py lint
-```
-
-Read any reported issues before proceeding. Then launch:
-
-```bash
-claude
-```
-
-Complete the sign-in flow if prompted and review the workspace trust prompt. Commands beginning with `/` in this guide are entered **inside Claude Code**, rather than in your terminal.
-
-For an optional inspection session before edits, launch `claude --permission-mode plan`. Leave Plan mode before onboarding: `/start` needs to write your program files. [Plan before editing.][claude-workflows]
-
-### 4. Build your business and GRC context
-
-Inside Claude Code, run:
-
-```text
-/start
-```
-
-The existing interview asks about your starting point and discovers the program in resumable rounds. Answer with what you know. Mark uncertainty explicitly; unknowns should become discovery actions with a responsible owner and due date, subject to that person's agreement.
-
-Cover these facts during onboarding or its follow-up:
-
-| Area | What to establish |
-|---|---|
-| Business and scope | Products, customers, markets, critical services, system boundaries, and program objectives |
-| Obligations | Approved policies, customer commitments, and the frameworks or legal requirements the organization has determined apply |
-| Data and third parties | Data categories and flows, material vendors, cloud services, AI providers, and processing locations |
-| Risk and decisions | Risk criteria, escalation rules, control owners, exception approvers, and evidence standards |
-| Delivery | One pilot project, its AI-DLC workflow/version, engineering owner, planning artifacts, and review checkpoints |
-| AI use | AI used to develop software, AI capabilities included in the product, or both |
-
-AI-assisted development and an AI-enabled product can create different review needs. For example, developer tool access and generated-code testing differ from a deployed agent's permissions, model behavior, or effects on end users. Assess the actual use case before applying AI-specific requirements. NIST's voluntary AI RMF can help organize that assessment where relevant. [NIST AI RMF.][nist-airmf]
-
-Next run:
-
-```text
-/start deep-dive change-and-ai
-```
-
-Ask Claude to summarize the proposed checkpoints, decision owners, and unanswered questions. Confirm that `program/governance.md` and the existing registers reflect your decisions.
-
-### 5. Add approved sources and verify the context
-
-Bring a small, useful source set: a system description, an approved policy, the relevant customer commitment, a control baseline, and one pilot planning package. Use approved Markdown exports or references to the authorized evidence system. Preserve original provenance and follow the repository's existing source/page format.
-
-For each source, retain its origin, owner, version or date, capture date, and scope. Label interviews and unverified statements accordingly. An AI summary is a working aid; keep the underlying source available for verification.
-
-Ask Claude to cite the relevant source path and section for material claims and distinguish facts, interpretations, and open questions. Review the affected pages before accepting a source fingerprint.
-
-```bash
-python3 scripts/grc_os.py status
-python3 scripts/grc_os.py lint
-```
-
-Windows users can replace `python3` with `py -3` in the remaining Python examples.
-
-Open a fresh Claude Code session in this folder and ask:
-
-```text
-Which obligations and material risks apply to our pilot project?
-What must engineering clarify before construction?
-Cite our records and sources, identify unknowns, and name the decision owners.
-```
-
-The program is useful when the answer is specific and supported. `CLAUDE.md` and saved records supply retrievable context across sessions; they do not train model weights or guarantee that every file is loaded into every conversation. [Claude Code memory.][claude-memory]
-
-### 6. Create and try the AI-DLC review workflow
-
-Follow the next section to build a saved prompt. Run it against one approved planning snapshot, review the findings with engineering, and agree on any changes before treating the result as a baseline.
-
-### 7. Review and save your work
-
-If this is your first Git project, configure your approved author identity for this workspace, replacing the placeholders:
-
-```bash
-git config user.name "Your Name"
-git config user.email "YOUR-APPROVED-EMAIL"
-```
-
-These settings apply to this repository. See GitHub's guidance on [author names](https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git) and [commit email](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
-
-Inspect the changes before committing. Stage only reviewed files, including any new approved context or workflow files:
-
-```bash
-git status --short
-git diff
-git add CLAUDE.md grc-intake.md
-git diff --cached
-git commit -m "Initialize organization GRC context"
-```
-
-The two staged files are an example; deliberately stage the other reviewed files you want in that commit. Do not include confidential raw evidence merely to make a backup.
-
-If using an approved private GitHub repository, replace the placeholders with its exact URL:
-
-```bash
-git remote add origin https://github.com/YOUR-ORG/YOUR-PRIVATE-REPO.git
-git remote -v
-git push -u origin main
-```
-
-Verify the destination and staged content before pushing. [Managing Git remotes.][github-remotes]
-
----
-
-## Add an AI-DLC review workflow
 
 ### Start with a bounded planning snapshot
 
@@ -395,6 +288,215 @@ For scale, a later integration can consume approved read-only exports or pull-re
 
 Suggested pilot measures are review turnaround time, the share of material changes reviewed before construction, findings that cause useful requirement changes, evidence completeness, and the reviewer correction rate. Define denominators and baseline effort first. An expansion criterion could be two successful runs with less effort and no unsupported critical claims; this is a proposed pilot standard.
 
+---
+
+## Build your GRC AI OS from the beginning
+
+You can start without an existing GRC program. The template supplies the structure; your answers and approved sources supply the organization's facts.
+
+### 1. Install the prerequisites
+
+<details>
+<summary><strong>Show step</strong></summary>
+
+You need [Git](https://git-scm.com/downloads), a supported [Python 3 release](https://www.python.org/downloads/) (the template requires 3.9+), and Claude Code with an eligible subscription, Console account, or approved supported model provider. Install Git and Python first if they are missing. The template's license is free; model usage and connected services may have costs. Obsidian is optional for browsing Markdown.
+
+Install Claude Code using your organization's approved method or the official native installer:
+
+**macOS, Linux, or WSL:**
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**Windows PowerShell:**
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Open a new terminal and check:
+
+```text
+claude --version
+git --version
+```
+
+Check Python with `python3 --version` on macOS/Linux/WSL or `py -3 --version` on Windows. Use the interpreter available in your environment consistently. WSL users should install and run the tools inside WSL. [Claude Code setup][claude-setup] · [Authentication][claude-auth]
+
+</details>
+
+### 2. Make a local working copy
+
+<details>
+<summary><strong>Show step</strong></summary>
+
+Run these commands in a folder approved for internal work:
+
+```bash
+git clone https://github.com/rdavid2025/grc-aios.git my-grc-os
+cd my-grc-os
+git rev-parse HEAD
+git remote remove origin
+git remote -v
+```
+
+Record the commit printed by `git rev-parse HEAD` as your starting template version. The final command should show no remote. Removing `origin` detaches the default public push destination. Adding a remote later does not upload files; changes remain local until you explicitly push them.
+
+For hosted backup, create a **new, empty private repository** in an approved account. Verify its visibility, then connect it as described in Step 7. A public GitHub fork retains the public visibility of its network. [GitHub fork rules.][github-forks]
+
+</details>
+
+### 3. Inspect the workspace and open Claude Code
+
+<details>
+<summary><strong>Show step</strong></summary>
+
+Review `README.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/skills/`, and the utility before running the template. Keep the existing `CLAUDE.md` as the operating manual; `/start` personalizes it.
+
+After reviewing the code, run the supplied checks from `my-grc-os`:
+
+**macOS/Linux/WSL:**
+
+```bash
+python3 -m unittest discover -s tests
+python3 scripts/grc_os.py lint
+```
+
+**Windows PowerShell:**
+
+```powershell
+py -3 -m unittest discover -s tests
+py -3 scripts/grc_os.py lint
+```
+
+Read any reported issues before proceeding. Then launch:
+
+```bash
+claude
+```
+
+Complete the sign-in flow if prompted and review the workspace trust prompt. Commands beginning with `/` in this guide are entered **inside Claude Code**, rather than in your terminal.
+
+For an optional inspection session before edits, launch `claude --permission-mode plan`. Leave Plan mode before onboarding: `/start` needs to write your program files. [Plan before editing.][claude-workflows]
+
+</details>
+
+### 4. Build your business and GRC context
+
+<details>
+<summary><strong>Show step</strong></summary>
+
+Inside Claude Code, run:
+
+```text
+/start
+```
+
+The existing interview asks about your starting point and discovers the program in resumable rounds. Answer with what you know. Mark uncertainty explicitly; unknowns should become discovery actions with a responsible owner and due date, subject to that person's agreement.
+
+Cover these facts during onboarding or its follow-up:
+
+| Area | What to establish |
+|---|---|
+| Business and scope | Products, customers, markets, critical services, system boundaries, and program objectives |
+| Obligations | Approved policies, customer commitments, and the frameworks or legal requirements the organization has determined apply |
+| Data and third parties | Data categories and flows, material vendors, cloud services, AI providers, and processing locations |
+| Risk and decisions | Risk criteria, escalation rules, control owners, exception approvers, and evidence standards |
+| Delivery | One pilot project, its AI-DLC workflow/version, engineering owner, planning artifacts, and review checkpoints |
+| AI use | AI used to develop software, AI capabilities included in the product, or both |
+
+AI-assisted development and an AI-enabled product can create different review needs. For example, developer tool access and generated-code testing differ from a deployed agent's permissions, model behavior, or effects on end users. Assess the actual use case before applying AI-specific requirements. NIST's voluntary AI RMF can help organize that assessment where relevant. [NIST AI RMF.][nist-airmf]
+
+Next run:
+
+```text
+/start deep-dive change-and-ai
+```
+
+Ask Claude to summarize the proposed checkpoints, decision owners, and unanswered questions. Confirm that `program/governance.md` and the existing registers reflect your decisions.
+
+</details>
+
+### 5. Add approved sources and verify the context
+
+<details>
+<summary><strong>Show step</strong></summary>
+
+Bring a small, useful source set: a system description, an approved policy, the relevant customer commitment, a control baseline, and one pilot planning package. Use approved Markdown exports or references to the authorized evidence system. Preserve original provenance and follow the repository's existing source/page format.
+
+For each source, retain its origin, owner, version or date, capture date, and scope. Label interviews and unverified statements accordingly. An AI summary is a working aid; keep the underlying source available for verification.
+
+Ask Claude to cite the relevant source path and section for material claims and distinguish facts, interpretations, and open questions. Review the affected pages before accepting a source fingerprint.
+
+```bash
+python3 scripts/grc_os.py status
+python3 scripts/grc_os.py lint
+```
+
+Windows users can replace `python3` with `py -3` in the remaining Python examples.
+
+Open a fresh Claude Code session in this folder and ask:
+
+```text
+Which obligations and material risks apply to our pilot project?
+What must engineering clarify before construction?
+Cite our records and sources, identify unknowns, and name the decision owners.
+```
+
+The program is useful when the answer is specific and supported. `CLAUDE.md` and saved records supply retrievable context across sessions; they do not train model weights or guarantee that every file is loaded into every conversation. [Claude Code memory.][claude-memory]
+
+</details>
+
+### 6. Create and try the AI-DLC review workflow
+
+<details>
+<summary><strong>Show step</strong></summary>
+
+Follow [Add an AI-DLC review workflow](#add-an-ai-dlc-review-workflow) to build a saved prompt. Run it against one approved planning snapshot, review the findings with engineering, and agree on any changes before treating the result as a baseline.
+
+</details>
+
+### 7. Review and save your work
+
+<details>
+<summary><strong>Show step</strong></summary>
+
+If this is your first Git project, configure your approved author identity for this workspace, replacing the placeholders:
+
+```bash
+git config user.name "Your Name"
+git config user.email "YOUR-APPROVED-EMAIL"
+```
+
+These settings apply to this repository. See GitHub's guidance on [author names](https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git) and [commit email](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
+
+Inspect the changes before committing. Stage only reviewed files, including any new approved context or workflow files:
+
+```bash
+git status --short
+git diff
+git add CLAUDE.md grc-intake.md
+git diff --cached
+git commit -m "Initialize organization GRC context"
+```
+
+The two staged files are an example; deliberately stage the other reviewed files you want in that commit. Do not include confidential raw evidence merely to make a backup.
+
+If using an approved private GitHub repository, replace the placeholders with its exact URL:
+
+```bash
+git remote add origin https://github.com/YOUR-ORG/YOUR-PRIVATE-REPO.git
+git remote -v
+git push -u origin main
+```
+
+Verify the destination and staged content before pushing. [Managing Git remotes.][github-remotes]
+
+</details>
+
+---
+
 ## Commands and deterministic checks
 
 | Command | Use |
@@ -483,6 +585,10 @@ A private repository and `.gitignore` control different things from model-provid
 Commit reviewed changes and retain backups appropriate to the data. `sources/private/`, `audits/`, and `brainstorms/` are ignored by Git, so arrange their approved backup separately. Use `git log --oneline` and `git revert <commit>` to reverse an unsuitable committed change; test recovery periodically.
 
 Before adopting template or AI-DLC updates, compare the changed instructions, schemas, and workflow behavior against your customized copy. Retain the known working version until the update has been reviewed.
+
+## Work with Cloud360
+
+Want help running this in your organization? Visit [cloud360grc.com](https://www.cloud360grc.com), or get the weekly AI security and governance brief in [AI360 Signal](https://ai360signal.substack.com).
 
 ## Sources and version notes
 
